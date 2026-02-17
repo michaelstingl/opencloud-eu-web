@@ -164,6 +164,11 @@ export class UserManager extends OidcUserManager {
 
     this.authStore.setAccessToken(accessToken)
 
+    // Sync session ID from OIDC user profile for backchannel logout matching
+    void this.getUser().then((user) => {
+      this.authStore.setSessionId(user?.profile?.sid ?? null)
+    })
+
     this.updateAccessTokenPromise = (async () => {
       if (!fetchUserData) {
         this.authStore.setIdpContextReady(true)
